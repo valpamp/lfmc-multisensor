@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use lfmc-multisensor, please cite the accompanying paper below."
 type: software
+# Software licence; LFMC maps and outputs are covered by OUTPUT_TERMS.md.
+license: PolyForm-Noncommercial-1.0.0
 title: lfmc-multisensor
 version: 0.1.0.dev0
 authors:

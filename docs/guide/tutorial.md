@@ -1,5 +1,7 @@
 # Make your first LFMC map
 
+Free for noncommercial research, education and public agencies. Commercial use of the models or maps, including paid work for government agencies, requires a written licence; see [Licensing](licensing.md).
+
 This tutorial estimates live fuel moisture near Paradise, California, from
 the Sentinel-2 acquisition on 6 November 2018, two days before the Camp Fire.
 The small area lies within the extent shown in the [paper's Appendix B](https://doi.org/10.3390/rs18213744).

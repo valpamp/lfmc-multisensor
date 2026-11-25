@@ -195,16 +195,15 @@ the workflow. [Share feedback on GitHub](https://github.com/valpamp/lfmc-multise
 
 ## License & Commercial Use
 
-> Required Notice: Copyright (c) 2026 Valerio Pampanoni. Licensed under the PolyForm Noncommercial License 1.0.0 (./LICENSE) and subject to the Terms for Generated Maps and Model Outputs (./OUTPUT_TERMS.md). Commercial use of the models, code, or generated LFMC maps is prohibited without a separate written agreement.
+> Required Notice: Copyright (c) 2026 Valerio Pampanoni, School of Aerospace Engineering, Sapienza University of Rome. Licensed under the PolyForm Noncommercial License 1.0.0 (./LICENSE). LFMC maps and outputs are covered by the Terms for LFMC Maps and Model Outputs (./OUTPUT_TERMS.md). Commercial use requires a separate written licence.
 
-This entire repository—including all pre-trained Random Forest models, map-generation utilities, and documentation—is licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)**, supplemented by the **[Terms for Generated Maps and Model Outputs](./OUTPUT_TERMS.md)**.
+The code, pretrained models and documentation are licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)**. Published LFMC maps and maps produced with the models are covered by the **[Terms for LFMC Maps and Model Outputs](./OUTPUT_TERMS.md)** (version 1.0, effective 25 November 2026).
 
-* **Free for Research & Fire Management:** Academic researchers, educators, non-profits, and public/government wildfire management agencies may freely clone, modify, and run the models and tools, as well as use and share the resulting LFMC maps for non-commercial and public-safety operations.
-* **Commercial Restrictions:** Commercial use of the models, code, **and any generated LFMC maps/outputs** (including paid APIs, commercial SaaS platforms, or paid consulting deliverables) is prohibited without a separate written agreement.
-* **Commercial Licensing:** To use these models or their generated maps in a commercial product or service, contact **valerio.pampanoni@protonmail.com** or **valerio.pampanoni@uniroma1.it** to negotiate a commercial license.
+* **Free for research and public wildfire management:** researchers, educators, nonprofits and government agencies may use the code, models and maps for noncommercial work and for their own operations, including operational wildfire management.
+* **Commercial use requires a licence:** companies need a separate written licence to use the models or maps in paid work, including contracts with government agencies, internal archives, data viewers (even when free to access), APIs and consulting deliverables. Attribution and citation do not replace a licence.
+* **Commercial licensing and consultancy:** licences, funded collaborations and consultancy with direct technical support are provided under agreements with Sapienza University of Rome. Contact **valerio.pampanoni@uniroma1.it** or **valerio.pampanoni@protonmail.com**.
 
-The reproduced paper figures and other third-party materials carry their own
-licences and attribution notices.
+See the [licensing guide](docs/guide/licensing.md) for common cases. PolyForm Noncommercial is source-available, not an OSI-approved open-source licence. The reproduced paper figures (CC BY 4.0) and other third-party materials carry their own licences and attribution notices.
 
 ## Models and citation
 

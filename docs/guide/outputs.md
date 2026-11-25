@@ -13,9 +13,9 @@ retains the provider-reported `cloud_cover` percentage and `cloud_cover_source`;
 a missing percentage is JSON `null`. These values describe the catalogue
 scene/granule, rather than cloud coverage or valid-pixel coverage within the AOI.
 
-New LFMC maps carry copyright, licence and usage restrictions as GeoTIFF tags
-or global NetCDF attributes. See the repository's `OUTPUT_TERMS.md` for terms
-on sharing maps and obtaining a commercial licence.
+New LFMC maps carry copyright, licence and usage notices, including the
+output-terms version, as GeoTIFF tags or global NetCDF attributes. Keep these
+notices when converting formats or sharing derived products. See the repository's `OUTPUT_TERMS.md` and [Licensing](licensing.md).
 
 ## GeoTIFF products
 

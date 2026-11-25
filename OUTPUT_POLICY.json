@@ -1,0 +1,14 @@
+{
+  "schema": "lfmc-output-policy-v1",
+  "version": "1.0",
+  "effective_date": "2026-11-25",
+  "terms_url": "https://github.com/valpamp/lfmc-multisensor/blob/output-terms-v1.0/OUTPUT_TERMS.md",
+  "software_license": "PolyForm-Noncommercial-1.0.0",
+  "software_license_url": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+  "commercial_use": "Requires a separate written licence, including paid contract work for government agencies.",
+  "commercial_agreements": "Sapienza University of Rome",
+  "contacts": [
+    "valerio.pampanoni@protonmail.com",
+    "valerio.pampanoni@uniroma1.it"
+  ]
+}

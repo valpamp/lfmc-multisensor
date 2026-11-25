@@ -27,3 +27,5 @@ outputs/
 *.joblib
 /model-assets/*.part
 validation-local/
+# Internal licensing review notes (not for publication).
+/LICENSING_REVIEW.md

@@ -31,6 +31,9 @@ Dynamic World vegetation routing and terrain-adjusted weather.
 The project's code, model bundles and original documentation use the
 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
 The repository's `OUTPUT_TERMS.md` describes the terms for sharing and using
-generated LFMC maps. Commercial use requires a separate written agreement.
-Contact **valerio.pampanoni@protonmail.com** or **valerio.pampanoni@uniroma1.it**
-for commercial licensing.
+generated LFMC maps. Commercial use, including paid work for government
+agencies, requires a separate written licence; citation does not replace it.
+See [Licensing](licensing.md).
+Commercial licences are provided under agreements with Sapienza University of
+Rome; contact **valerio.pampanoni@uniroma1.it** or
+**valerio.pampanoni@protonmail.com**.

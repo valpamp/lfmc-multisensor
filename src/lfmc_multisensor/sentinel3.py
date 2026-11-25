@@ -18,7 +18,7 @@ from .config import SENTINEL3_COMBINED
 from .features import indices,calendar_features,vpd_from_tmean
 from .models import load_published_bundle
 from .naming import output_label,scene_output,source_output_tags,source_product_identity
-from .output_terms import OUTPUT_COPYRIGHT, OUTPUT_TERMS_TAGS
+from .output_terms import OUTPUT_COPYRIGHT, OUTPUT_TERMS_TAGS, output_policy_metadata
 from .prediction import predict_features
 from .raster import geographic_sample
 from .routing import area_probabilities
@@ -269,6 +269,7 @@ def run_native(config,*,item=None):
         inputs={k:dict(name=p.name,sha256=hashes[k]) for k,p in inputs.items()},outputs={output.name:file_sha256(output)},
         model_sha256={v:file_sha256(config.models_dir/f'best_{v}_gapfill_within_site.joblib') for v in models},
         exact_agera5_reference_verified=False if config.downscale else None)
+    record['licensing'] = output_policy_metadata()
     manifest.write_text(json.dumps(record,indent=2,allow_nan=False)+'\n')
     (folder/'preparation.json').write_text(json.dumps(sources,indent=2)+'\n')
     return record
