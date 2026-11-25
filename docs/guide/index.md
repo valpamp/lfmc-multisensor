@@ -8,6 +8,8 @@ are possible. The package applies the
 a chosen area and date, then saves the predictions with quality codes and input
 provenance. It does not train a new model during a mapping run.
 
+Free for noncommercial research, education and public agencies. Commercial use of the models or maps, including paid work for government agencies, requires a written licence; see [Licensing](licensing.md).
+
 ## Explore LFMC maps online
 
 The **EOSIAL Fire Weather Viewer** lets you explore published 8-day Suomi NPP

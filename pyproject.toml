@@ -7,7 +7,7 @@ name = "lfmc-multisensor"
 version = "0.1.0.dev0"
 description = "Multisensor live fuel moisture inference"
 license = "PolyForm-Noncommercial-1.0.0"
-license-files = ["LICENSE", "OUTPUT_TERMS.md"]
+license-files = ["LICENSE", "OUTPUT_TERMS.md", "OUTPUT_POLICY.json"]
 requires-python = ">=3.12"
 dependencies = ["numpy", "joblib", "scikit-learn==1.9.0"]
 

@@ -12,7 +12,7 @@ from rasterio.windows import Window
 from .features import indices,calendar_features,vpd_from_tmean
 from .models import load_published_bundle,model_provenance,model_output_tags
 from .naming import source_output_tags
-from .output_terms import OUTPUT_COPYRIGHT, OUTPUT_TERMS_TAGS
+from .output_terms import OUTPUT_COPYRIGHT, OUTPUT_TERMS_TAGS, output_policy_metadata
 from .prediction import predict_features
 from .routing import dynamic_world_route,worldcover_route
 from .weather import strict_bilinear,adjust_daily_weather,WEATHER_FEATURE_VERSION
@@ -149,6 +149,7 @@ def predict_rasters(*,optical,terrain,landcover,weather,models_dir,day,output,
                     outputs={output.name:file_sha256(output),qa_path.name:file_sha256(qa_path),vegetation_path.name:file_sha256(vegetation_path)},source_manifest=source_manifest,
                     model_sha256={v:file_sha256(Path(models_dir)/f'best_{v}_gapfill_within_site.joblib') for v in models},
                     exact_agera5_reference_verified=False if reference else None)
+        record['licensing'] = output_policy_metadata()
         manifest_path.write_text(json.dumps(record,indent=2,allow_nan=False)+'\n')
         return record
     finally:

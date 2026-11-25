@@ -24,6 +24,7 @@ nav:
   - AOI statistics: statistics.md
   - Method and validation: method-and-validation.md
   - Troubleshooting: troubleshooting.md
+  - Licensing: licensing.md
   - Citation: citation.md
 plugins:
   - search

@@ -5,6 +5,8 @@ activating the environment also sets the paths needed by GDAL and other native
 libraries. Calling an environment's `python.exe` directly does not provide the
 same setup.
 
+Free for noncommercial research, education and public agencies. Commercial use of the models or maps, including paid work for government agencies, requires a written licence; see [Licensing](licensing.md).
+
 ## Clone the repository
 
 Install [Git](https://git-scm.com/downloads). In the parent folder where you

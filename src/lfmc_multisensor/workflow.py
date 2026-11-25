@@ -22,6 +22,7 @@ from .sentinel2 import prepare_safe
 from .raster import predict_rasters
 from .naming import output_label,labelled_output,scene_output,source_product_identity
 from .models import model_provenance
+from .output_terms import output_policy_metadata
 
 
 def preparation_key(request):
@@ -164,7 +165,8 @@ def run_series(config):
     manifest.parent.mkdir(parents=True,exist_ok=True)
     record=dict(schema='lfmc_time_series_v1',status='running',request=plan(config),
         output_label=config.output_label,model_provenance=model_provenance(),
-        selected_product_ids=list(config.product_ids),scene_count=len(jobs),completed_count=0,maps=[])
+        selected_product_ids=list(config.product_ids),scene_count=len(jobs),completed_count=0,maps=[],
+        licensing=output_policy_metadata())
     def save():
         partial=manifest.with_suffix('.part.json')
         partial.write_text(json.dumps(record,indent=2,allow_nan=False)+'\n');partial.replace(manifest)
