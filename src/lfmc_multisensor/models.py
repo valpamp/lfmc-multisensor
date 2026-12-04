@@ -20,9 +20,11 @@ def publication_manifest():
 def model_provenance():
     """Release versions assigned to the existing immutable publication bytes."""
     manifest=publication_manifest()
+    extensions=manifest.get('calibration_extensions',{})
     return dict(model_set=dict(manifest['model_set']),artifacts={
         vegetation:dict(version=spec['version'],sha256=spec['sha256'])
-        for vegetation,spec in manifest['artifacts'].items()})
+        for vegetation,spec in manifest['artifacts'].items()},
+        calibration_extensions=dict(version=extensions.get('version',''),domains=sorted(extensions.get('domains',{}))))
 
 
 def model_output_tags():
@@ -31,6 +33,10 @@ def model_output_tags():
     tags=dict(LFMC_MODEL_SET_ID=model_set['id'],LFMC_MODEL_SET_VERSION=model_set['version'],
               LFMC_MODEL_MAP_VERSION=model_set['map_version'],LFMC_PAPER_DOI=model_set['paper_doi'],
               LFMC_PAPER_URL='https://doi.org/'+model_set['paper_doi'])
+    extensions=provenance['calibration_extensions']
+    if extensions['version']:
+        tags['LFMC_CALIBRATION_EXTENSIONS_VERSION']=extensions['version']
+        tags['LFMC_CALIBRATION_EXTENSION_DOMAINS']=';'.join(extensions['domains'])
     for vegetation,spec in provenance['artifacts'].items():
         tags['LFMC_MODEL_VERSION_'+vegetation.upper()]=spec['version']
         tags['LFMC_MODEL_SHA256_'+vegetation.upper()]=spec['sha256']

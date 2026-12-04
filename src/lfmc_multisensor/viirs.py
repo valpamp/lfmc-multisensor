@@ -1,4 +1,4 @@
-"""VNP09H1.002 native sinusoidal reflectance and published state-QA rules."""
+"""VIIRS eight-day (VNP09H1/VJ109H1/VJ209H1 .002) native sinusoidal reflectance and published state-QA rules."""
 from pathlib import Path
 from datetime import date,timedelta
 import re
@@ -10,6 +10,9 @@ from rasterio.windows import transform as window_transform
 from .products import native_window,write_optical
 from .providers.http import file_sha256
 
+# Collection short name -> (HDF PlatformShortName, calibration sensor name).
+PLATFORMS={'VNP09H1':('SUOMI-NPP','Suomi NPP VIIRS'),'VJ109H1':('JPSS-1','NOAA-20 VIIRS'),
+           'VJ209H1':('JPSS-2','NOAA-21 VIIRS')}
 SINU=CRS.from_string('+proj=sinu +R=6371007.181 +lon_0=0 +x_0=0 +y_0=0 +units=m +no_defs')
 
 
@@ -34,7 +37,7 @@ def decode_reflectance(raw,attrs):
     valid_range=np.asarray(attrs['valid_range']).ravel()
     if not np.array_equal(valid_range,[-100,16000]):raise ValueError('Unexpected VIIRS valid range')
     fill=scalar(attrs,'_FillValue')
-    if fill!=-28672:raise ValueError('Unexpected VNP09H1.002 reflectance fill marker')
+    if fill!=-28672:raise ValueError('Unexpected VIIRS .002 reflectance fill marker')
     good=(raw!=fill)&(raw>=valid_range[0])&(raw<=valid_range[1])
     values=np.asarray(raw,float)*.0001
     # Match the unified sampler's physical-reflectance screening, not all
@@ -44,15 +47,19 @@ def decode_reflectance(raw,attrs):
 
 def prepare_hdf(path,bounds,output,*,item):
     path=Path(path)
-    if path.stem!=item['id'] or not path.name.startswith('VNP09H1.') or '.002.' not in path.name:
-        raise ValueError('VIIRS artifact identity differs from selected VNP09H1.002 granule')
+    short,_,version=item.get('collection','VNP09H1.002').partition('.')
+    if short not in PLATFORMS or version!='002':raise ValueError(f"Unsupported VIIRS collection: {item.get('collection')}")
+    platform,sensor=PLATFORMS[short]
+    if item.get('sensor',sensor)!=sensor:raise ValueError('VIIRS item sensor differs from its collection platform')
+    if path.stem!=item['id'] or not path.name.startswith(short+'.') or '.002.' not in path.name:
+        raise ValueError(f'VIIRS artifact identity differs from selected {short}.002 granule')
     with h5py.File(path) as source:
         def text_attr(name):
             if name not in source.attrs:raise ValueError(f'Missing VIIRS native identity field: {name}')
             value=np.asarray(source.attrs[name]).ravel()[0]
             return value.decode() if isinstance(value,bytes) else str(value)
-        expected={'LocalGranuleID':path.name,'PlatformShortName':'SUOMI-NPP','SensorShortname':'VIIRS',
-                  'ShortName':'VNP09H1','VersionID':'002','RangeBeginningDate':item['composite_start'],
+        expected={'LocalGranuleID':path.name,'PlatformShortName':platform,'SensorShortname':'VIIRS',
+                  'ShortName':short,'VersionID':'002','RangeBeginningDate':item['composite_start'],
                   'RangeEndingDate':str(date.fromisoformat(item['composite_end_exclusive'])-timedelta(days=1))}
         for key,value in expected.items():
             if text_attr(key)!=value:raise ValueError(f'VIIRS native metadata identity mismatch: {key}')
@@ -80,9 +87,9 @@ def prepare_hdf(path,bounds,output,*,item):
         arrays=[decode_reflectance(grid[f'SurfReflect_I{i}'][rows,cols],grid[f'SurfReflect_I{i}'].attrs) for i in [1,2,3]]
         complete=clear&np.isfinite(np.stack(arrays)).all(axis=0)
         values=np.stack([np.where(complete,v,np.nan) for v in arrays])
-    write_optical(output,values,window_transform(win,tf),SINU,product='viirs',sensor='Suomi NPP VIIRS',
+    write_optical(output,values,window_transform(win,tf),SINU,product='viirs',sensor=sensor,
         composite_start=item['composite_start'],composite_end_exclusive=item['composite_end_exclusive'],analysis_date=item['analysis_date'],
         nominal_resolution_m=500,actual_resolution_m=rx,qa='published state bits; all three 0<reflectance<1.6; no neighbourhood suitability mask')
-    return dict(product='viirs',sensor='Suomi NPP VIIRS',source_id=item['id'],native_spacing_m=rx,valid_optical_pixels=int(complete.sum()),
+    return dict(product='viirs',sensor=sensor,source_id=item['id'],native_spacing_m=rx,valid_optical_pixels=int(complete.sum()),
                 source_sha256=file_sha256(path),scale_factor=.0001,fill_value=-28672,
                 composite_start=item['composite_start'],composite_end_exclusive=item['composite_end_exclusive'],analysis_date=item['analysis_date'],selection_policy=item['selection_policy'])

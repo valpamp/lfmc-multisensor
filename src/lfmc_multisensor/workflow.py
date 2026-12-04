@@ -41,7 +41,7 @@ def plan(config):
              's2_l2a':'B4 10m masked area mean; B8A/B11 20m; SCL plus opaque/cirrus',
              'modis':'MOD09A1.061 six-band screen; native sinusoidal ~463m; published MODIS state QA',
              'modis_aqua':'MYD09A1.061 six-band screen; native sinusoidal ~463m; published MODIS state QA',
-             'viirs':'VNP09H1.002 I1/I2/I3; native sinusoidal ~463m; published state QA and 0<SR<1.6',
+             'viirs':'VNP09H1/VJ109H1/VJ209H1.002 I1/I2/I3; native sinusoidal ~463m; published state QA and 0<SR<1.6',
              'landsat_c2l2':'Collection 2 Tier-1 Level-2 SR B4/B5/B6; 30m; QA_PIXEL and QA_RADSAT'}
     optical_plan=optical[config.product]
     if config.product=='modis' and config.sensor==MODIS_COMBINED:

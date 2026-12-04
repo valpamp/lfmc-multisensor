@@ -23,7 +23,9 @@ PRODUCTS={
     'Sentinel-2 L2A':('s2_l2a','',''),
     LANDSAT_LABEL:('landsat_c2l2',LANDSAT_COMBINED,''),
     MODIS_LABEL:('modis',MODIS_COMBINED,''),
-    'Suomi NPP VIIRS':('viirs','Suomi NPP VIIRS',''),
+    'NOAA-20 VIIRS':('viirs','NOAA-20 VIIRS',''),
+    'NOAA-21 VIIRS':('viirs','NOAA-21 VIIRS',''),
+    'Suomi NPP VIIRS (to 2026-11-01)':('viirs','Suomi NPP VIIRS',''),
     SENTINEL3_LABEL:('s3syn300',SENTINEL3_COMBINED,'')}
 
 
@@ -644,7 +646,9 @@ class Application:
                 if not config.sensor and config.product in ('modis','modis_aqua'):
                     self._configured_sensor = 'Aqua MODIS' if config.product=='modis_aqua' else 'Terra MODIS'
             else:
-                label=next(label for label,domain in PRODUCTS.items() if domain[:2]==(config.product,config.sensor) or not config.sensor and domain[0]==config.product)
+                # An empty VIIRS sensor is the original Suomi NPP domain, not the first listed platform.
+                sensor=config.sensor or ('Suomi NPP VIIRS' if config.product=='viirs' else '')
+                label=next(label for label,domain in PRODUCTS.items() if domain[:2]==(config.product,sensor) or not sensor and domain[0]==config.product)
                 self._configured_sensor = None
             for key in ['models_dir','cache_dir','output']:self.vars[key].set(str(getattr(config,key).resolve()))
             self.vars['satellite'].set(label);self._satellite_changed(initial=True)

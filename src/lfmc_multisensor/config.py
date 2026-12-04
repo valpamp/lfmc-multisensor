@@ -109,7 +109,7 @@ class RunConfig:
         if self.product in ('viirs','modis','modis_aqua'):
             import re
             if self.tile and not re.fullmatch(r'h\d{2}v\d{2}',self.tile):raise ValueError('Specify the optional sinusoidal tile as hXXvYY')
-            sensors={'viirs':('Suomi NPP VIIRS',),'modis':('Terra MODIS',MODIS_COMBINED),
+            sensors={'viirs':('Suomi NPP VIIRS','NOAA-20 VIIRS','NOAA-21 VIIRS'),'modis':('Terra MODIS',MODIS_COMBINED),
                      'modis_aqua':('Aqua MODIS',)}[self.product]
             if self.sensor not in ('',*sensors):raise ValueError('Sensor must match the selected published product domain')
             if self.composite_policy!='contains-analysis-date':raise ValueError('Eight-day products require explicit composite_policy: contains-analysis-date')

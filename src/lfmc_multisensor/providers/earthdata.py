@@ -14,6 +14,19 @@ CMR='https://cmr.earthdata.nasa.gov/search/granules.json'
 PRODUCTS={'viirs':('VNP09H1','002','Suomi NPP VIIRS','.h5'),
           'modis':('MOD09A1','061','Terra MODIS','.hdf'),
           'modis_aqua':('MYD09A1','061','Aqua MODIS','.hdf')}
+# Eight-day VIIRS surface reflectance of each platform (identical format and QA).
+VIIRS_PLATFORMS={'Suomi NPP VIIRS':('VNP09H1','002','Suomi NPP VIIRS','.h5'),
+                 'NOAA-20 VIIRS':('VJ109H1','002','NOAA-20 VIIRS','.h5'),
+                 'NOAA-21 VIIRS':('VJ209H1','002','NOAA-21 VIIRS','.h5')}
+VIIRS_COLLECTIONS={short+'.'+version for short,version,_,_ in VIIRS_PLATFORMS.values()}
+
+
+def collection_spec(product,sensor=''):
+    """CMR collection of a product; for VIIRS the sensor picks the platform (empty: Suomi NPP)."""
+    if product=='viirs' and sensor:
+        if sensor not in VIIRS_PLATFORMS:raise ProviderError(f'Unsupported VIIRS platform: {sensor}')
+        return VIIRS_PLATFORMS[sensor]
+    return PRODUCTS[product]
 
 
 def composite_interval(day):
@@ -28,7 +41,7 @@ def discover(config):
 
 
 def _discover_collection(config,product):
-    short,version,sensor,extension=PRODUCTS[product]
+    short,version,sensor,extension=collection_spec(product,config.sensor if product=='viirs' else '')
     first,_=composite_interval(config.day);last,_=composite_interval(config.last_day);page=1;items=[];session=requests.Session()
     while True:
         response=request(session,'GET',CMR,params=dict(short_name=short,version=version,
@@ -65,7 +78,7 @@ def acquire(item,cache):
         user=os.environ.get('EARTHDATA_USERNAME');password=os.environ.get('EARTHDATA_PASSWORD')
         if user and password:session.auth=(user,password)
         # Otherwise requests uses the user's .netrc/_netrc on the URS redirect.
-    extension='.h5' if item['collection']=='VNP09H1.002' else '.hdf'
+    extension='.h5' if item['collection'] in VIIRS_COLLECTIONS else '.hdf'
     target=Path(cache)/(item['id']+extension)
     path=download(item['url'],target,session=session)
     with path.open('rb') as stream:magic=stream.read(8)

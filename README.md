@@ -39,7 +39,7 @@ required or used.
 | Sentinel-2 L2A | `s2_l2a` | 20 m; red reflectance averaged from 10 m | GeoTIFF |
 | Landsat 8/9 Collection 2 Tier-1 L2 | `landsat_c2l2`, sensor `L8/L9`, `L8`, or `L9` | Native 30 m | GeoTIFF |
 | MODIS Terra/Aqua (MOD09A1.061 / MYD09A1.061) | `modis`, sensor `Terra/Aqua MODIS` | Native sinusoidal, about 463 m; nominal 500 m | GeoTIFF |
-| Suomi NPP VIIRS VNP09H1.002 | `viirs`, sensor `Suomi NPP VIIRS` | Native sinusoidal, about 463 m; nominal 500 m | GeoTIFF |
+| VIIRS VJ109H1.002 (NOAA-20), VJ209H1.002 (NOAA-21), VNP09H1.002 (Suomi NPP, until 2026-11-01) | `viirs`, sensor `NOAA-20 VIIRS`, `NOAA-21 VIIRS` or `Suomi NPP VIIRS` | Native sinusoidal, about 463 m; nominal 500 m | GeoTIFF |
 | Sentinel-3 SY_2_SYN NTC collection 002 | `s3syn300`, sensor `S3A/S3B`, `S3A`, or `S3B` | Native curved grid with per-pixel coordinates | NetCDF |
 
 MODIS and VIIRS use eight-day composites. Their configured date selects the

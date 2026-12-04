@@ -121,9 +121,73 @@
                                    "version":  "1.0.0"
                                }
                   },
+    "calibration_extensions":  {
+        "version": "1.1.0",
+        "scope": "Reflectance calibration of sensor domains added after publication; the published bundles and their frozen domains are unchanged",
+        "domains": {
+            "viirs::NOAA-20 VIIRS": {
+                "bands": {
+                    "red": {
+                        "status": "ok",
+                        "slope": 1.0031203677924811,
+                        "intercept": 0.00841740289859001,
+                        "n_pairs": 5796
+                    },
+                    "nir": {
+                        "status": "ok",
+                        "slope": 0.6950111067763448,
+                        "intercept": 0.07302690544085816,
+                        "n_pairs": 5796
+                    },
+                    "swir1": {
+                        "status": "ok",
+                        "slope": 0.9197124848767556,
+                        "intercept": 0.03508782582821403,
+                        "n_pairs": 5796
+                    }
+                },
+                "provenance": {
+                    "method": "srf_screened_foldwise_robust_linear (Huber regression on footprint means, |acquisition offset difference| <= 1 day, >= 100 pairs)",
+                    "reference": "Sentinel-2 MSI L2A B4/B8A/B11, S2A and S2B (reference domain of the published calibration)",
+                    "source_product": "VJ109H1.002 (NASA LP DAAC)",
+                    "pairs": "Globe-LFMC 2.0 field events 2018-2023 at the published calibration sites; VJ109H1 sampled locally with a GEE-equivalent sampler validated on VNP09H1",
+                    "fitted": "2026-12-03"
+                }
+            },
+            "viirs::NOAA-21 VIIRS": {
+                "bands": {
+                    "red": {
+                        "status": "ok",
+                        "slope": 0.9788742006193447,
+                        "intercept": 0.006055742729275739,
+                        "n_pairs": 7180
+                    },
+                    "nir": {
+                        "status": "ok",
+                        "slope": 0.725550554582116,
+                        "intercept": 0.06112487077897988,
+                        "n_pairs": 7180
+                    },
+                    "swir1": {
+                        "status": "ok",
+                        "slope": 0.9309163261499589,
+                        "intercept": 0.019988521964222142,
+                        "n_pairs": 7180
+                    }
+                },
+                "provenance": {
+                    "method": "srf_screened_foldwise_robust_linear (Huber regression on footprint means, |acquisition offset difference| <= 1 day, >= 100 pairs)",
+                    "reference": "Sentinel-2 MSI L2A B4/B8A/B11, S2A and S2B (reference domain of the published calibration)",
+                    "source_product": "VJ209H1.002 (Google Earth Engine NASA/VIIRS/002/VJ209H1)",
+                    "pairs": "Target-free site/date events 2023-02-10 to 2026-10-24 at the published calibration sites (no Globe-LFMC overlap); validated by refitting Suomi NPP VIIRS on the same events",
+                    "fitted": "2026-12-04"
+                }
+            }
+        }
+    },
     "model_set":  {
                       "id":  "lfmc-multisensor-publication",
-                      "version":  "1.0.0",
+                      "version":  "1.1.0",
                       "map_version":  "v01",
                       "paper_doi":  "10.3390/rs18213744"
                   }
