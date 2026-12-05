@@ -19,6 +19,12 @@ from .http import ProviderError, file_sha256
 
 
 BANDS = (('_B11_20m.jp2', 20), ('_B04_10m.jp2', 10), ('_B8A_20m.jp2', 20), ('_SCL_20m.jp2', 20))
+# Window reads decode JPEG2000 through a Python file object over S3 range requests. With GDAL's
+# multi-threaded JPEG2000 decoding, 20 m windows (B8A, B11, SCL) came back corrupted on some tiles while
+# 10 m B04 stayed correct; single-threaded decoding reproduces the complete files exactly. The reader
+# version is part of the window cache key, so cutouts cached by earlier readers are never reused.
+READ_OPTIONS = dict(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', GDAL_NUM_THREADS='1')
+WINDOW_READER_VERSION = 'single-threaded-jp2-v2'
 
 
 def _asset_paths(objects):
@@ -148,7 +154,7 @@ def acquire_s2_windows(product, bounds, cache):
         objects = fs.find(prefix, detail=True)
         assets = _asset_paths(objects)
         identity = [(key, objects[key].get('ETag'), objects[key]['size']) for key, _ in assets]
-        key = hashlib.sha256(json.dumps((bounds, identity)).encode()).hexdigest()[:20]
+        key = hashlib.sha256(json.dumps((bounds, identity, WINDOW_READER_VERSION)).encode()).hexdigest()[:20]
         folder = cache / 'windows' / product_id / key
         folder.mkdir(parents=True, exist_ok=True)
         reference = None
@@ -169,10 +175,11 @@ def acquire_s2_windows(product, bounds, cache):
                 # cancelled transfer from exposing partial rasters to preparation.
                 with TemporaryDirectory(prefix='s2-', dir=folder.parent) as scratch:
                     staged = Path(scratch) / basename
-                    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'):
+                    with rasterio.Env(**READ_OPTIONS):
                         reference, received = _read_asset(fs, key, size, local, resolution, staged, bounds, reference)
                     record = dict(object=key, etag=etag, sha256=file_sha256(staged), stored_bytes=staged.stat().st_size,
-                                  source_bytes=size, downloaded_bytes=received)
+                                  source_bytes=size, downloaded_bytes=received,
+                                  reader=WINDOW_READER_VERSION)
                     staged_receipt = staged.with_suffix(staged.suffix + '.receipt.json')
                     staged_receipt.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
                     staged.replace(target)
