@@ -25,6 +25,9 @@ BANDS = (('_B11_20m.jp2', 20), ('_B04_10m.jp2', 10), ('_B8A_20m.jp2', 20), ('_SC
 # version is part of the window cache key, so cutouts cached by earlier readers are never reused.
 READ_OPTIONS = dict(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', GDAL_NUM_THREADS='1')
 WINDOW_READER_VERSION = 'single-threaded-jp2-v2'
+# Largest valid value of each QA raster: Scene Classification classes 0-11; binary opaque/cirrus/snow
+# mask. A decoded window outside these ranges is corrupt and is rejected before it is cached.
+QA_MAXIMUM = {'_SCL_20m.tif': 11, 'MSK_CLASSI_B00.tif': 1}
 
 
 def _asset_paths(objects):
@@ -75,6 +78,9 @@ def _write_cutout(ds, extent, crs, resolution, output):
         raise ProviderError('Sentinel-2 asset does not cover the requested window')
     window = Window(*snapped)
     pixels = ds.read(window=window)
+    for suffix, maximum in QA_MAXIMUM.items():
+        if output.name.endswith(suffix) and pixels.size and pixels.max() > maximum:
+            raise ProviderError(f'Corrupt Sentinel-2 QA window: {output.name} holds values above {maximum}; it was not cached')
     with rasterio.open(
         output, 'w', driver='GTiff', height=height, width=width, count=ds.count,
         dtype=ds.dtypes[0], crs=crs, transform=ds.window_transform(window),
